@@ -1,0 +1,24 @@
+{
+    "inputAddresses": [
+        "https://live.douyin.com/539114694446",
+        "https://www.huya.com/660006",
+        "https://www.douyu.com/288016",
+        "https://live.bilibili.com/6",
+        "https://live.kuaishou.com/u/sample_1"
+    ],
+    "outputLines": [
+        "[\"https://www.huya.com/660006\", \"offline\"]",
+        "[\"https://live.douyin.com/539114694446\", \"live\"]",
+        "[\"https://www.douyu.com/288016\", \"replay\"]",
+        "[\"https://live.bilibili.com/6\", \"unknown\"]",
+        "[\"https://live.kuaishou.com/u/sample_1\", \"invalid_state\"]",
+        "not json at all",
+        "[\"only_one_element\"]"
+    ],
+    "expectedParsed": [
+        { "address": "https://www.huya.com/660006", "status": "Offline" },
+        { "address": "https://live.douyin.com/539114694446", "status": "Live" },
+        { "address": "https://www.douyu.com/288016", "status": "Replay" },
+        { "address": "https://live.bilibili.com/6", "status": "Unknown" }
+    ]
+}

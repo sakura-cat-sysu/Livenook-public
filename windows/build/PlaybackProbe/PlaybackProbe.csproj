@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <!-- Test the binaries extracted from the portable ZIP, including its VLC plugins. -->
+  <ItemGroup>
+    <Reference Include="Livenook.Core" HintPath="$(BundleDir)\Livenook.Core.dll" />
+    <Reference Include="Livenook.Platform" HintPath="$(BundleDir)\Livenook.Platform.dll" />
+    <Reference Include="LibVLCSharp" HintPath="$(BundleDir)\LibVLCSharp.dll" />
+    <Content Include="$(BundleDir)\libvlc\win-x64\**\*"
+             Link="libvlc\win-x64\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

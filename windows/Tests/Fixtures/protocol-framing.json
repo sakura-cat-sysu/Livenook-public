@@ -1,0 +1,7 @@
+{
+    "utf8SplitLine": "{\"kind\":\"msg\",\"name\":\"晴空测试\",\"text\":\"中文跨字节拆分验证🎬\"}\n",
+    "utf8SplitByteOffset": 22,
+    "stickyLines": "{\"kind\":\"status\",\"text\":\"正在连接\"}\n{\"kind\":\"time\",\"first\":\"0\",\"last\":\"12000\",\"current\":\"12000\",\"state\":\"play\",\"ended\":\"0\"}\n",
+    "crlfLines": "{\"kind\":\"chatStatus\",\"text\":\"\"}\r\n{\"kind\":\"msg\",\"name\":\"小南\",\"text\":\"回车换行兼容\"}\r\n",
+    "badLineRecovery": "{\"kind\":\"status\",\"text\":\"第一条\"}\nnot-json-garbage\n{\"kind\":\"quality\",\"busy\":1}\n{\"kind\":\"quality\",\"options\":[[1,2]]}\n\n{\"kind\":\"time\",\"first\":\"100\",\"last\":\"5000\",\"current\":\"4800\",\"state\":\"play\",\"ended\":\"0\"}\n"
+}

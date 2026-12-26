@@ -1,0 +1,44 @@
+{
+    "commands": [
+        {
+            "op": "refresh",
+            "value": "",
+            "expectedJson": "{\"op\":\"refresh\",\"value\":\"\"}"
+        },
+        {
+            "op": "quality",
+            "value": "4000k",
+            "expectedJson": "{\"op\":\"quality\",\"value\":\"4000k\"}"
+        },
+        {
+            "op": "seek",
+            "value": "12000",
+            "expectedJson": "{\"op\":\"seek\",\"value\":\"12000\"}"
+        },
+        {
+            "op": "seek",
+            "value": "-1",
+            "expectedJson": "{\"op\":\"seek\",\"value\":\"-1\"}"
+        },
+        {
+            "op": "chat",
+            "value": "",
+            "expectedJson": "{\"op\":\"chat\",\"value\":\"\"}"
+        },
+        {
+            "op": "chooseKS",
+            "value": "sample_anchor_01",
+            "expectedJson": "{\"op\":\"chooseKS\",\"value\":\"sample_anchor_01\"}"
+        },
+        {
+            "op": "auth",
+            "value": "",
+            "expectedJson": "{\"op\":\"auth\",\"value\":\"\"}"
+        },
+        {
+            "op": "auth",
+            "value": "{\"payload\":\"{\\\"cookie\\\":\\\"SESSDATA=demo_token\\\",\\\"name\\\":\\\"示例账号\\\"}\",\"wanted\":\"10000\"}",
+            "expectedJson": null
+        }
+    ]
+}

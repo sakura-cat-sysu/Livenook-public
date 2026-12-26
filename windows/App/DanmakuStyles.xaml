@@ -1,0 +1,159 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Labels live in the row. The switch occupies exactly the width of its track. -->
+  <Style x:Key="DanmakuSwitch" TargetType="ToggleSwitch">
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="FocusVisualMargin" Value="-1" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleSwitch">
+          <Grid Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Highlight.Fill" Value="{StaticResource ControlHover}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Highlight.Fill" Value="{StaticResource ControlPressed}" />
+                    <Setter Target="KnobScale.ScaleX" Value="0.9" />
+                    <Setter Target="KnobScale.ScaleY" Value="0.9" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ToggleStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition From="Off" To="On" GeneratedDuration="{StaticResource SwitchMotion}"
+                      GeneratedEasingFunction="{StaticResource MotionEaseOut}" />
+                  <VisualTransition From="On" To="Off" GeneratedDuration="{StaticResource SwitchMotion}"
+                      GeneratedEasingFunction="{StaticResource MotionEaseOut}" />
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Off">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="KnobTranslateTransform" Storyboard.TargetProperty="X" To="0" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Dragging" />
+                <VisualState x:Name="On">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="KnobTranslateTransform" Storyboard.TargetProperty="X" To="24" Duration="0" />
+                  </Storyboard>
+                  <VisualState.Setters>
+                    <Setter Target="Track.Background" Value="{StaticResource AccentButtonBackground}" />
+                    <Setter Target="Dot.Fill" Value="White" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid Height="20" VerticalAlignment="Center">
+              <Rectangle x:Name="SwitchKnobBounds" RadiusX="10" RadiusY="10" Fill="Transparent" />
+              <Border x:Name="Track" Background="#3C4251" CornerRadius="10">
+                <Border.BackgroundTransition>
+                  <BrushTransition Duration="{StaticResource SwitchMotion}" />
+                </Border.BackgroundTransition>
+              </Border>
+              <Rectangle x:Name="Highlight" RadiusX="10" RadiusY="10" Fill="Transparent" />
+              <Grid x:Name="SwitchKnob" Width="20" HorizontalAlignment="Left">
+                <Grid.RenderTransform>
+                  <TranslateTransform x:Name="KnobTranslateTransform" />
+                </Grid.RenderTransform>
+                <Ellipse x:Name="Dot" Width="12" Height="12" Fill="{StaticResource MutedText}" RenderTransformOrigin="0.5,0.5">
+                  <Ellipse.RenderTransform>
+                    <ScaleTransform x:Name="KnobScale" />
+                  </Ellipse.RenderTransform>
+                </Ellipse>
+              </Grid>
+            </Grid>
+            <Thumb x:Name="SwitchThumb" AutomationProperties.AccessibilityView="Raw">
+              <Thumb.Template>
+                <ControlTemplate TargetType="Thumb">
+                  <Rectangle Fill="Transparent" />
+                </ControlTemplate>
+              </Thumb.Template>
+            </Thumb>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="SettingLabel" TargetType="TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="#D9DEED" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style x:Key="SettingValue" TargetType="TextBlock" BasedOn="{StaticResource SettingLabel}">
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="Foreground" Value="{StaticResource PlayerAccent}" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style x:Key="SegmentRail" TargetType="Grid">
+    <Setter Property="Background" Value="{StaticResource InsetSurface}" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="3" />
+    <Setter Property="ColumnSpacing" Value="2" />
+  </Style>
+  <Style TargetType="RadioButton">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="FocusVisualMargin" Value="-2" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid Background="Transparent" CornerRadius="8">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Highlight.Background" Value="{StaticResource ControlHover}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Highlight.Background" Value="{StaticResource ControlPressed}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualState x:Name="Unchecked" />
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="Segment.Foreground" Value="White" />
+                    <Setter Target="Segment.FontWeight" Value="SemiBold" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+                x:Name="Segment"
+                Content="{TemplateBinding Content}"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Background="Transparent"
+                Foreground="#BFC5D5"
+                CornerRadius="8"
+                FontSize="12" />
+            <Border x:Name="Highlight" CornerRadius="8" Background="Transparent" IsHitTestVisible="False">
+              <Border.BackgroundTransition>
+                <BrushTransition Duration="0:0:0.1" />
+              </Border.BackgroundTransition>
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

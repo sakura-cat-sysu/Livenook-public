@@ -1,0 +1,13 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Timings shared by the player, popups and settings templates. -->
+  <Duration x:Key="QuickMotion">0:0:0.12</Duration>
+  <Duration x:Key="SwitchMotion">0:0:0.16</Duration>
+  <Duration x:Key="PanelShow">0:0:0.15</Duration>
+  <Duration x:Key="PanelHide">0:0:0.10</Duration>
+  <Duration x:Key="DialogShow">0:0:0.18</Duration>
+  <CubicEase x:Key="MotionEaseOut" EasingMode="EaseOut" />
+  <CubicEase x:Key="MotionEaseIn" EasingMode="EaseIn" />
+</ResourceDictionary>

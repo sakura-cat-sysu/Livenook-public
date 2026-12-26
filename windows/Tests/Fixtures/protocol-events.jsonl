@@ -1,0 +1,14 @@
+{"kind":"room","site":"dy","url":"https://live.douyin.com/539114694446"}
+{"kind":"info","name":"晴空示例","title":"夜间测试直播间"}
+{"kind":"chooseKS","options":"[[\"sample_ks_1\",\"小南\",\"测试标题一\"],[\"sample_ks_2\",\"远山\",\"\"]]"}
+{"kind":"quality","selected":"250","options":"[[\"10000\",\"原画\"],[\"400\",\"蓝光\"],[\"250\",\"超清\"]]","locked":"[\"10000\",\"400\"]","loggedIn":"0","busy":"0"}
+{"kind":"auth","site":"bili","payload":"{\"cookie\":\"SESSDATA=synthetic_demo\",\"name\":\"测试用户\",\"saved_at\":1700000000}"}
+{"kind":"media","name":"0123456789abcdef01234567","offset":"11000","archive":"1"}
+{"kind":"raw"}
+{"kind":"time","first":"0","last":"61000","current":"59000","state":"play","ended":"0"}
+{"kind":"status","text":"正在获取直播源和清晰度…"}
+{"kind":"error","text":"此画质暂时不可用，已保留原播放。"}
+{"kind":"invalid","text":"无法识别。请粘贴电脑端直播间网址或输入房间号。"}
+{"kind":"chatStatus","text":""}
+{"kind":"chatError"}
+{"kind":"msg","name":"观众甲","text":"画面清晰，测试弹幕"}

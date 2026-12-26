@@ -1,0 +1,60 @@
+name: Windows parity checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14.6'
+          architecture: x64
+      - name: Stage the embedded Python runtime
+        shell: pwsh
+        run: |
+          # Provide the versioned executable expected by the local build scripts.
+          $versioned = Join-Path $env:pythonLocation 'python3.14.exe'
+          if (-not (Test-Path $versioned)) {
+              Copy-Item (Join-Path $env:pythonLocation 'python.exe') $versioned
+          }
+          ./windows/build/build-python-runtime.ps1
+      - name: Run Python checks, build WinUI x64 and run xUnit
+        shell: pwsh
+        run: ./windows/build/run-p0-checks.ps1
+      - name: Prepare Inno Setup 6 on the disposable runner
+        shell: pwsh
+        run: |
+          $compiler = Join-Path $env:RUNNER_TEMP 'innosetup-6.7.4.exe'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe' -OutFile $compiler
+          if ((Get-FileHash $compiler).Hash -ne 'a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c') {
+              throw 'Inno Setup checksum mismatch'
+          }
+          $flags = '/CURRENTUSER /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOICONS /DIR="' + $env:RUNNER_TEMP + '\Inno6"'
+          $result = Start-Process $compiler -ArgumentList $flags -Wait -PassThru
+          if ($result.ExitCode -ne 0) { throw "Inno Setup install failed: $($result.ExitCode)" }
+      - name: Verify ZIP, install, upgrade, play FLV and TS, then uninstall
+        shell: pwsh
+        run: ./windows/build/check-release.ps1 -Rounds 3 -IsccExe "$env:RUNNER_TEMP\Inno6\ISCC.exe" -TestInstaller
+      - name: Keep the verified ZIP, setup EXE and checksums for acceptance
+        uses: actions/upload-artifact@v7
+        with:
+          name: Livenook-windows-x64
+          path: |
+            windows/build/out/Livenook-*-win-x64-portable.zip
+            windows/build/out/Livenook-*-win-x64-setup.exe
+            windows/build/out/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

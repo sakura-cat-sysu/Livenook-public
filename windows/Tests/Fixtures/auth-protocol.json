@@ -1,0 +1,13 @@
+{
+    "authCommands": [
+        { "op": "refresh", "expectedJson": "{\"op\":\"refresh\"}" },
+        { "op": "cancel", "expectedJson": "{\"op\":\"cancel\"}" }
+    ],
+    "authEvents": [
+        { "kind": "qr", "url": "https://passport.example.invalid/qr/sample-token", "text": "请使用哔哩哔哩 App 扫码登录" },
+        { "kind": "status", "state": "scanned", "text": "已扫码，请在哔哩哔哩 App 确认登录" },
+        { "kind": "status", "state": "expired", "text": "二维码已过期，请点击刷新" },
+        { "kind": "error", "text": "获取二维码失败，请点击刷新重试。" },
+        { "kind": "done", "payload": "{\"cookie\":\"SESSDATA=synthetic_ok\",\"name\":\"示例昵称\",\"saved_at\":1700000000}", "name": "示例昵称" }
+    ]
+}

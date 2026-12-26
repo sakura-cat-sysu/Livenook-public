@@ -1,0 +1,41 @@
+root = true
+
+# Scope code settings to first-party files. Leave realurl/ and app bundles alone.
+[work/{src,build}/*.{swift,h,py,sh,plist,txt}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[work/{src,build}/*.swift]
+max_line_length = 116
+
+[work/{src,build}/*.py]
+max_line_length = 108
+
+[windows/**.{cs,xaml,csproj,sln,props,targets,json,jsonl,ps1,iss,xml,manifest,txt}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[windows/**.{xaml,csproj,props,targets,xml,manifest}]
+indent_size = 2
+
+[windows/*.sln]
+indent_style = tab
+
+[{.editorconfig,.gitattributes,.swift-format,.gitignore,*.md,*.mdc}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{md,mdc}]
+indent_size = 2

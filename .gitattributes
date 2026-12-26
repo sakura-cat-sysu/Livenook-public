@@ -1,0 +1,13 @@
+# Keep LF line endings consistent with .editorconfig across macOS and Windows.
+* text=auto eol=lf
+
+# Leave third-party upstream directory untouched.
+work/src/realurl/** -text
+
+# Binary assets and media fixtures.
+*.png binary
+*.icns binary
+*.ico binary
+*.zip binary
+*.flv binary
+windows/Tests/Fixtures/media/*.ts binary

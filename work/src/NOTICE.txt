@@ -1,0 +1,32 @@
+Livenook 1.0.0, local macOS build
+Application sources and Real-URL adaptations are distributed under GPL version 2.
+The license text is in realurl/LICENSE. Third party components retain their licenses.
+
+Real-URL: https://github.com/wbt5/real-url/tree/b6daf0abcd445b6ede76221a7d2aac383bc87a2e
+realurl/huya.py and realurl/tars include the upstream chat module and Tars codecs.
+realurl/huya_video.py omits the interactive prompt and limits the network timeout.
+extra_live.py includes public room adapters; chat_live.py implements five-platform native chat
+(including Douyu chat packet encoding adapted from real-url/danmu/danmaku/douyu.py).
+auth_live.py implements optional official QR login for Bilibili and Douyu.
+room_links.py adapts the Douyin share lookup. huya_live.py adds the room group chat reader.
+Huya public room group protocol reference: https://github.com/liuchuancong/pure_live/blob/master/docs/PLATFORM_COMPATIBILITY.md
+
+VideoLAN libVLC, VLC core and plugins are bundled from VLC 3.0.24 for macOS arm64.
+Copyright VideoLAN and VLC authors. https://www.videolan.org/vlc/
+Source: https://download.videolan.org/pub/videolan/vlc/3.0.24/
+VLC license texts and authors: licenses/vlc/.
+
+CPython 3.14.6, Python Software Foundation and contributors.
+Source: https://www.python.org/ftp/python/3.14.6/
+macOS arm64 binary: https://github.com/astral-sh/python-build-standalone/releases/tag/20260804
+The application includes the interpreter and a subset of the standard library.
+See python/lib/python3.14/LICENSE.txt and licenses/python/ for upstream licenses.
+The download URLs and SHA-256 digests of the macOS build inputs are in runtime-lock.txt.
+
+Streamlink: https://github.com/streamlink/streamlink
+Other Python packages and their license files are under vendor. Versions are in requirements.txt.
+
+Source files are included under Contents/Resources. In a copy of this application, run the
+following from Contents/Resources to rebuild with the matching VLC headers on this Mac:
+swiftc -swift-version 5 -target arm64-apple-macosx14.0 -O -I include -import-objc-header VLCBridge.h -L ../Frameworks -lvlc -Xlinker -rpath -Xlinker @executable_path/../Frameworks main.swift [A-Z]*.swift -o ../MacOS/Livenook
+codesign --force --sign - ../..

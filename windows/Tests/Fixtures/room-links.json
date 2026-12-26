@@ -1,0 +1,244 @@
+{
+    "platforms": [
+        { "index": 0, "name": "抖音", "code": "dy", "baseUrl": "https://live.douyin.com/" },
+        { "index": 1, "name": "虎牙", "code": "hy", "baseUrl": "https://www.huya.com/" },
+        { "index": 2, "name": "斗鱼", "code": "douyu", "baseUrl": "https://www.douyu.com/" },
+        { "index": 3, "name": "哔哩哔哩", "code": "bili", "baseUrl": "https://live.bilibili.com/" },
+        { "index": 4, "name": "快手", "code": "ks", "baseUrl": "https://live.kuaishou.com/u/" }
+    ],
+    "validCases": [
+        {
+            "label": "douyin_canonical_url",
+            "input": "https://live.douyin.com/539114694446",
+            "selectedSite": 0,
+            "expectedSite": 0,
+            "expectedAddress": "https://live.douyin.com/539114694446",
+            "expectedCode": "539114694446",
+            "expectedDisplay": "539114694446"
+        },
+        {
+            "label": "douyin_bare_id",
+            "input": "539114694446",
+            "selectedSite": 0,
+            "expectedSite": 0,
+            "expectedAddress": "https://live.douyin.com/539114694446",
+            "expectedCode": "539114694446",
+            "expectedDisplay": "539114694446"
+        },
+        {
+            "label": "douyin_19_digit_room_id",
+            "input": "7300000000000000001",
+            "selectedSite": 0,
+            "expectedSite": 0,
+            "expectedAddress": "https://live.douyin.com/7300000000000000001",
+            "expectedCode": "7300000000000000001",
+            "expectedDisplay": "7300000000000000001"
+        },
+        {
+            "label": "douyin_share_text_short_link",
+            "input": "正在直播快来围观 https://v.douyin.com/SampleCode9/ 复制打开",
+            "selectedSite": 2,
+            "expectedSite": 0,
+            "expectedAddress": "https://v.douyin.com/SampleCode9/",
+            "expectedCode": "SampleCode9",
+            "expectedDisplay": "v.douyin.com/SampleCode9/"
+        },
+        {
+            "label": "douyin_share_text_with_tracking",
+            "input": "分享 live.douyin.com/539114694446?ref=example&enter_from=share，快来看！",
+            "selectedSite": 1,
+            "expectedSite": 0,
+            "expectedAddress": "https://live.douyin.com/539114694446",
+            "expectedCode": "539114694446",
+            "expectedDisplay": "539114694446"
+        },
+        {
+            "label": "huya_canonical_url",
+            "input": "https://www.huya.com/660006",
+            "selectedSite": 0,
+            "expectedSite": 1,
+            "expectedAddress": "https://www.huya.com/660006",
+            "expectedCode": "660006",
+            "expectedDisplay": "660006"
+        },
+        {
+            "label": "huya_mobile_url",
+            "input": "https://m.huya.com/sample_hy1?from=share",
+            "selectedSite": 0,
+            "expectedSite": 1,
+            "expectedAddress": "https://www.huya.com/sample_hy1",
+            "expectedCode": "sample_hy1",
+            "expectedDisplay": "sample_hy1"
+        },
+        {
+            "label": "huya_bare_alpha_id",
+            "input": "sample_anchor-1",
+            "selectedSite": 1,
+            "expectedSite": 1,
+            "expectedAddress": "https://www.huya.com/sample_anchor-1",
+            "expectedCode": "sample_anchor-1",
+            "expectedDisplay": "sample_anchor-1"
+        },
+        {
+            "label": "douyu_canonical_url",
+            "input": "https://www.douyu.com/288016",
+            "selectedSite": 0,
+            "expectedSite": 2,
+            "expectedAddress": "https://www.douyu.com/288016",
+            "expectedCode": "288016",
+            "expectedDisplay": "288016"
+        },
+        {
+            "label": "douyu_mobile_url",
+            "input": "https://m.douyu.com/288016",
+            "selectedSite": 0,
+            "expectedSite": 2,
+            "expectedAddress": "https://www.douyu.com/288016",
+            "expectedCode": "288016",
+            "expectedDisplay": "288016"
+        },
+        {
+            "label": "douyu_topic_rid_query",
+            "input": "https://www.douyu.com/topic/LPL?rid=288016&dyshid=1",
+            "selectedSite": 0,
+            "expectedSite": 2,
+            "expectedAddress": "https://www.douyu.com/288016",
+            "expectedCode": "288016",
+            "expectedDisplay": "288016"
+        },
+        {
+            "label": "douyu_topic_direct",
+            "input": "https://www.douyu.com/topic/288016",
+            "selectedSite": 2,
+            "expectedSite": 2,
+            "expectedAddress": "https://www.douyu.com/288016",
+            "expectedCode": "288016",
+            "expectedDisplay": "288016"
+        },
+        {
+            "label": "douyu_beta_and_mobile_share",
+            "input": "https://m.douyu.com/room/share/288016",
+            "selectedSite": 4,
+            "expectedSite": 2,
+            "expectedAddress": "https://www.douyu.com/288016",
+            "expectedCode": "288016",
+            "expectedDisplay": "288016"
+        },
+        {
+            "label": "douyu_beta_path",
+            "input": "https://www.douyu.com/beta/288016",
+            "selectedSite": 1,
+            "expectedSite": 2,
+            "expectedAddress": "https://www.douyu.com/288016",
+            "expectedCode": "288016",
+            "expectedDisplay": "288016"
+        },
+        {
+            "label": "bili_canonical_url",
+            "input": "https://live.bilibili.com/6",
+            "selectedSite": 0,
+            "expectedSite": 3,
+            "expectedAddress": "https://live.bilibili.com/6",
+            "expectedCode": "6",
+            "expectedDisplay": "6"
+        },
+        {
+            "label": "bili_blanc_and_h5_url",
+            "input": "https://live.bilibili.com/blanc/654321?liteVersion=true",
+            "selectedSite": 0,
+            "expectedSite": 3,
+            "expectedAddress": "https://live.bilibili.com/654321",
+            "expectedCode": "654321",
+            "expectedDisplay": "654321"
+        },
+        {
+            "label": "bili_short_link",
+            "input": "【示例直播间】https://b23.tv/sample123 快来一起看",
+            "selectedSite": 0,
+            "expectedSite": 3,
+            "expectedAddress": "https://b23.tv/sample123",
+            "expectedCode": "sample123",
+            "expectedDisplay": "b23.tv/sample123"
+        },
+        {
+            "label": "bili_bare_numeric_id",
+            "input": "654321",
+            "selectedSite": 3,
+            "expectedSite": 3,
+            "expectedAddress": "https://live.bilibili.com/654321",
+            "expectedCode": "654321",
+            "expectedDisplay": "654321"
+        },
+        {
+            "label": "kuaishou_canonical_url",
+            "input": "https://live.kuaishou.com/u/sample_1",
+            "selectedSite": 0,
+            "expectedSite": 4,
+            "expectedAddress": "https://live.kuaishou.com/u/sample_1",
+            "expectedCode": "sample_1",
+            "expectedDisplay": "sample_1"
+        },
+        {
+            "label": "kuaishou_cn_domain",
+            "input": "https://live.kuaishou.cn/u/sample_1",
+            "selectedSite": 0,
+            "expectedSite": 4,
+            "expectedAddress": "https://live.kuaishou.com/u/sample_1",
+            "expectedCode": "sample_1",
+            "expectedDisplay": "sample_1"
+        },
+        {
+            "label": "kuaishou_share_domain_fw_live",
+            "input": "https://c.kuaishou.com/fw/live/sample_1?ref=1",
+            "selectedSite": 1,
+            "expectedSite": 4,
+            "expectedAddress": "https://live.kuaishou.com/u/sample_1",
+            "expectedCode": "sample_1",
+            "expectedDisplay": "sample_1"
+        },
+        {
+            "label": "kuaishou_chenzhongtech_domain",
+            "input": "https://livev.m.chenzhongtech.com/fw/live/sample_1",
+            "selectedSite": 2,
+            "expectedSite": 4,
+            "expectedAddress": "https://live.kuaishou.com/u/sample_1",
+            "expectedCode": "sample_1",
+            "expectedDisplay": "sample_1"
+        },
+        {
+            "label": "kuaishou_short_link",
+            "input": "快手分享 https://v.kuaishou.com/TestCode1/ 打开查看",
+            "selectedSite": 0,
+            "expectedSite": 4,
+            "expectedAddress": "https://v.kuaishou.com/TestCode1/",
+            "expectedCode": "TestCode1",
+            "expectedDisplay": "v.kuaishou.com/TestCode1/"
+        },
+        {
+            "label": "kuaishou_bare_id",
+            "input": "sample_ks_01",
+            "selectedSite": 4,
+            "expectedSite": 4,
+            "expectedAddress": "https://live.kuaishou.com/u/sample_ks_01",
+            "expectedCode": "sample_ks_01",
+            "expectedDisplay": "sample_ks_01"
+        }
+    ],
+    "kuaishouHomeCases": [
+        { "input": "https://live.kuaishou.com/", "selectedSite": 4 },
+        { "input": "live.kuaishou.com", "selectedSite": 0 },
+        { "input": "https://live.kuaishou.cn/?source=home", "selectedSite": 1 }
+    ],
+    "invalidCases": [
+        { "label": "empty_input", "input": "   ", "selectedSite": 0, "expectedError": "Empty" },
+        { "label": "spoofed_huya_host", "input": "https://evilhuya.com/123", "selectedSite": 3, "expectedError": "UnsupportedUrl" },
+        { "label": "douyu_bad_rid", "input": "https://www.douyu.com/topic/LPL?rid=bad/id", "selectedSite": 2, "expectedError": "UnsupportedUrl" },
+        { "label": "douyu_directory", "input": "https://www.douyu.com/directory/all", "selectedSite": 2, "expectedError": "UnsupportedUrl" },
+        { "label": "kuaishou_directory", "input": "https://live.kuaishou.com/directory/all", "selectedSite": 4, "expectedError": "UnsupportedUrl" },
+        { "label": "bili_non_numeric_url", "input": "https://live.bilibili.com/not_a_number", "selectedSite": 3, "expectedError": "UnsupportedUrl" },
+        { "label": "bili_non_numeric_bare_id", "input": "abc123", "selectedSite": 3, "expectedError": "InvalidBiliRoomId" },
+        { "label": "bili_too_long_digits", "input": "12345678901234567890", "selectedSite": 3, "expectedError": "InvalidBiliRoomId" },
+        { "label": "invalid_chars_bare_id", "input": "bad room!", "selectedSite": 0, "expectedError": "InvalidRoomId" },
+        { "label": "unsupported_domain", "input": "https://example.invalid/live/100", "selectedSite": 1, "expectedError": "UnsupportedUrl" }
+    ]
+}

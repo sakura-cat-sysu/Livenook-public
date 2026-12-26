@@ -1,0 +1,31 @@
+Livenook 1.0.0, Windows 11 x64 self-contained build
+Application sources and Real-URL adaptations are distributed under GPL version 2.
+See LICENSE in the application directory. Third-party components retain their respective licenses.
+
+Shared Python Backend & Upstream References:
+- Real-URL (GPL v2): https://github.com/wbt5/real-url/tree/b6daf0abcd445b6ede76221a7d2aac383bc87a2e
+  `python/app/realurl/huya.py` and `python/app/realurl/tars` include the upstream chat module and Tars codecs.
+  `python/app/realurl/huya_video.py` omits the interactive prompt and limits the network timeout.
+- `python/app/extra_live.py` includes public room adapters; `python/app/chat_live.py` implements five-platform native chat
+  (including Douyu chat packet encoding adapted from real-url/danmu/danmaku/douyu.py).
+- `python/app/auth_live.py` implements optional official QR login for Bilibili and Douyu.
+- `python/app/room_links.py` adapts the Douyin share lookup; `python/app/huya_live.py` adds the room group chat reader.
+- `python/app/media_io.py` adapts cross-platform temporary cache storage and Windows Named Pipe transport.
+- Huya public room group protocol reference:
+  https://github.com/liuchuancong/pure_live/blob/master/docs/PLATFORM_COMPATIBILITY.md
+
+Bundled Native & Managed Runtime Components:
+- VideoLAN libVLC, VLC core and plugins 3.0.24 (LGPL v2.1+ / GPL v2+, via VideoLAN.LibVLC.Windows):
+  Copyright VideoLAN and VLC authors. https://www.videolan.org/vlc/
+  Source: https://download.videolan.org/pub/videolan/vlc/3.0.24/
+- LibVLCSharp.WinUI 3.10.2 (LGPL v2.1): https://code.videolan.org/videolan/LibVLCSharp
+- Microsoft .NET 10 Runtime (MIT) & Microsoft Windows App SDK 1.8 (MIT / Microsoft Software License Terms)
+- QRCoder 1.6.0 (MIT): https://github.com/codebude/QRCoder
+
+Bundled Embedded Python 3.14 Runtime (`python/`):
+- CPython 3.14.6 Embeddable Package for Windows amd64 (PSF License): https://www.python.org/
+- Streamlink (BSD-2-Clause): https://github.com/streamlink/streamlink
+- pywin32 (PSF License): https://github.com/mhammond/pywin32
+- Brotli (MIT): https://github.com/google/brotli
+- certifi (MPL-2.0) and additional Python dependencies: pinned versions are listed in
+  `windows/build/requirements-windows.txt` and package metadata/licenses are included under `python/vendor/`.
